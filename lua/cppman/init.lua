@@ -88,14 +88,14 @@ M.open = function(keyword, list_all)
   local matches = vim
     .iter(items)
     :filter(function(e)
-      return not not string.find(e, keyword, 1, true)
+      return not not string.find(e.keyword, keyword, 1, true)
     end)
     :totable()
 
   if #matches == 0 then
     utils.error("No manual for [" .. keyword .. "]")
   elseif #matches == 1 or not list_all then
-    utils.display(matches[1])
+    utils.display(matches[1].keyword)
   else
     pick(matches)
   end
